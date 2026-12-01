@@ -358,3 +358,41 @@ const estudante = {
    id: 1313,
    turno: "Manhã"
 };
+
+const estado = document.querySelector("#estado");
+const selo = document.querySelector("#selo");
+
+const hora = new Date().getHours();
+
+const aberto = hora >= 7 && hora < 20;
+
+if (aberto) {
+   estado.textContent = `Estamos Abertos: São ${hora} e fechamos as 20 horas`;
+   estado.classList.add("aberto");
+   selo.src = "./imagens/aberto.svg";
+   selo.alt = "selo aberto";
+} else {
+   estado.textContent = `Estamos Fechados: São ${hora} e abrimos as 7 horas`;
+   estado.classList.add("fechado");
+   selo.src = "./imagens/fechado.svg";
+   selo.alt = "selo fechado";
+}
+
+selo.hidden = false;
+
+const menu = document.querySelector("#lista-menu");
+
+const itemMenu = document.createElement("li");
+itemMenu.textContent = "Cafe Expresso";
+
+menu.appendChild(itemMenu);
+
+const itemMenu2 = document.createElement("li");
+itemMenu2.textContent = "Capuccino";
+
+menu.appendChild(itemMenu2);
+
+const itemMenu3 = document.createElement("li");
+itemMenu3.textContent = "Mocha";
+
+menu.appendChild(itemMenu3);
