@@ -26,7 +26,7 @@ const menu = [
 function procurarProduto(menu, codigo){
     // funcao find procura na array um elemento que satisfaça a condição
 
-    return menu.find((item) => item.codigo === codigo)
+    return menu.find((item) => item.codigo === Number(codigo));
 }
 
 function textoMenu() {
@@ -138,5 +138,99 @@ if (pedido.length === 0) {
     }
 }
 
+function criarItemMenu(produto) {
+    const itemMenu = document.createElement("li");
+    itemMenu.className = "produto";
+    
+    const nome = document.createElement("span");
+    nome.textContent = `${produto.codigo} ${produto.nome}`;
 
 
+    const preco = document.createElement("span");
+    preco.className = "preco";
+    preco.textContent = `${produto.preco} ECV`;
+
+    itemMenu.append(nome, preco);
+
+    if (!produto.disponivel) {
+        itemMenu.classList.add("esgotado");
+
+        const etiqueta = document.createElement("span");
+        etiqueta.className = "etiqueta";
+        etiqueta.textContent = "Esgotado";
+
+        itemMenu.append(etiqueta);
+    }
+
+    return itemMenu;
+ }
+
+ function desenharMenu() {
+    const listaMenu = document.querySelector("#lista-menu");
+
+    listaMenu.innerHTML = "";
+
+    for (const item of menu) {
+        listaMenu.appendChild(criarItemMenu(item));
+    }
+ }
+
+  desenharMenu();
+
+ const listaTalao = document.querySelector("#lista-talao");
+ const textoTotal = document.querySelector("#total");
+ const semPedido = document.querySelector("#sem-pedido");
+ const aviso = document.querySelector("#aviso");
+
+ function mostrarAviso(mensagem) {
+    aviso.textContent = mensagem;
+    aviso.hidden = mensagem === "";
+ }
+
+ function desenharTalao() {
+    listaTalao.innerHTML = "";
+    semPedido.hidden = pedido.length > 0;
+
+    for (const itemPedido of pedido) {
+        const itemTalao = document.createElement("li");
+        itemTalao.textContent = `${itemPedido.quantidade} x ${itemPedido.nome}: ${itemPedido.quantidade * itemPedido.preco} ECV`;
+        listaTalao.appendChild(itemTalao);
+    }
+
+    textoTotal.textContent = calcularTotal(pedido);
+ }
+
+ function pedir(codigo, quantidade) {
+    const produto = procurarProduto(menu, codigo);
+
+    if (!produto) {
+        mostrarAviso(`o produto com o codigo ${codigo} nao existe!`);
+        return;
+    }
+
+    if (!produto.disponivel) {
+        mostrarAviso(`o produto com o codigo ${codigo} nao esta disponivel!`);
+        return;
+    }
+
+    mostrarAviso("")
+        const linhaPedido = pedido.find((item) => item.codigo === codigo);
+
+    if (!linhaPedido) {
+        pedido.push({
+            codigo: produto.codigo,
+            nome: produto.nome,
+            preco: produto.preco,
+            quantidade: quantidade,
+        });
+    } else {
+        linhaPedido.quantidade += quantidade;
+        pedido.splice(pedido.indexOf(linhaPedido), 1, linhaPedido);
+    }
+
+    desenharTalao();
+
+ }
+
+ pedir("2", 2);
+ pedir("1", 3);
