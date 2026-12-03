@@ -4,22 +4,26 @@ const menu = [
     {
         codigo: 1,
         nome: "Cafe Expresso",
-        preco: 50
+        preco: 50,
+        disponivel: true
     },
     {
         codigo: 2,
         nome: "Chá",
-        preco: 80
+        preco: 80,
+        disponivel: true
     },
     {
         codigo: 3,
         nome: "Capuccino",
-        preco: 120
+        preco: 120,
+        disponivel: false
     },
     {
         codigo: 4,
         nome: "Latte",
-        preco: 150
+        preco: 150,
+        disponivel: true
     },
 ];
 
@@ -162,6 +166,17 @@ function criarItemMenu(produto) {
         itemMenu.append(etiqueta);
     }
 
+    const botaoPedir = document.createElement("button");
+    botaoPedir.type = "button";
+    botaoPedir.textContent = "Pedir";
+    botaoPedir.className = "botao";
+    botaoPedir.disabled = !produto.disponivel;
+    botaoPedir.addEventListener("click", () => {
+        pedir(produto.codigo, 1);
+    });
+
+    itemMenu.append(botaoPedir);
+
     return itemMenu;
  }
 
@@ -181,6 +196,9 @@ function criarItemMenu(produto) {
  const textoTotal = document.querySelector("#total");
  const semPedido = document.querySelector("#sem-pedido");
  const aviso = document.querySelector("#aviso");
+ const botaoLimpar = document.querySelector("#limpar");
+
+ botaoLimpar.addEventListener("click", limparTalao);
 
  function mostrarAviso(mensagem) {
     aviso.textContent = mensagem;
@@ -190,15 +208,44 @@ function criarItemMenu(produto) {
  function desenharTalao() {
     listaTalao.innerHTML = "";
     semPedido.hidden = pedido.length > 0;
+    botaoLimpar.disabled = pedido.length === 0;
 
     for (const itemPedido of pedido) {
         const itemTalao = document.createElement("li");
         itemTalao.textContent = `${itemPedido.quantidade} x ${itemPedido.nome}: ${itemPedido.quantidade * itemPedido.preco} ECV`;
-        listaTalao.appendChild(itemTalao);
+
+        const menos = criarBotaoTalao(
+            "-",
+            "menos",
+            itemPedido.codigo,
+            "Diminuir quantidade do produto no pedido"
+        );
+
+        const mais = criarBotaoTalao(
+            "+",
+            "mais",
+            itemPedido.codigo,
+            "Aumentar quantidade do produto no pedido"
+        );
+        itemTalao.append(menos, mais);
+        listaTalao.append(itemTalao);
     }
 
     textoTotal.textContent = calcularTotal(pedido);
- }
+    }
+
+
+    listaTalao.addEventListener("click", 
+        (event) => {
+            const acao = event.target.dataset.acao;
+            const codigo = event.target.dataset.codigo;
+
+            if (acao === "mais") {
+                pedir(Number(codigo), 1);
+            } else if (acao === "menos") {
+                tirarUm(Number(codigo));            
+            }
+        });
 
  function pedir(codigo, quantidade) {
     const produto = procurarProduto(menu, codigo);
@@ -232,5 +279,74 @@ function criarItemMenu(produto) {
 
  }
 
+ function limparTalao() {
+    pedido.splice(0, pedido.length);
+    mostrarAviso("");
+    desenharTalao();
+ }
+
+ document.addEventListener("click", (event) => {
+    console.log(
+        event.target,
+        event.type,
+        event.clientX,
+        event.clientY,
+    )
+});
+
+ document.addEventListener("keydown", (event) => {
+    switch (event.key) {
+        case "1" || 1:
+            pedir(1, 1);
+            break;
+        case "2" || 2:
+            pedir(2, 1);
+            break;
+        case "3" || 3:
+            pedir(3, 1);
+            break;
+        case "4" || 4:
+            pedir(4, 1);
+            break;
+        case "Escape":
+            limparTalao();
+            break;
+        default:
+            mostrarAviso("Utilize as teclas 1 a 4 para fazer pedidos!");
+            break;
+    }
+});
+
+ function criarBotaoTalao(simbolo, acao, codigo, descricao) {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.textContent = simbolo;
+    botao.className = "botao botao-pequeno";
+    botao.setAttribute("aria-label", descricao);
+    botao.dataset.acao = acao;
+    botao.dataset.codigo = codigo;
+
+    return botao;
+
+ }
+
+ function tirarUm(codigo) {
+    const itemPedido = pedido.find(
+        (pedido) => pedido.codigo === codigo);
+
+    if (!itemPedido) {
+        return;
+    }
+    
+    if (itemPedido.quantidade === 1) {
+        return;
+    }
+
+    itemPedido.quantidade -= 1;
+    mostrarAviso("");
+    desenharTalao();
+ }
+
  pedir("2", 2);
  pedir("1", 3);
+ pedir("4", 3); 

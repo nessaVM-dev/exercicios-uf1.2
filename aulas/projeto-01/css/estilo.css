@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Café Morabeza: estilos (já prontos; hoje só escrevemos JavaScript)
+   Café Morabeza: estilos da aula 6 (já prontos; hoje só escrevemos JavaScript)
    ========================================================================== */
 
 :root {
@@ -131,8 +131,9 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 0;
+  padding: 10px 8px;
   border-bottom: 1px dashed var(--cor-borda);
+  border-radius: 8px;
 }
 
 .produto:last-child {
@@ -181,13 +182,102 @@ body {
 }
 
 .talao li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 6px 0;
   border-bottom: 1px dashed var(--cor-borda);
+}
+
+.linha-texto {
+  margin-right: auto;
   font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
 }
 
+.fecho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
 .total {
-  margin-bottom: 0;
+  margin: 0;
   font-size: 1.2rem;
-  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   Aula 6: botões, pesquisa e ajuda
+   -------------------------------------------------------------------------- */
+
+.botao {
+  padding: 6px 14px;
+  border: 2px solid var(--cor-cafe);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--cor-cafe);
+  cursor: pointer;
+}
+
+.botao:hover:not(:disabled) {
+  border-color: #4a2a14;
+  background-color: #4a2a14;
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--cor-aviso);
+  outline-offset: 2px;
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.botao-pequeno {
+  width: 2.2em;
+  padding: 0;
+}
+
+.botao-secundario {
+  color: var(--cor-cafe);
+  background-color: transparent;
+}
+
+.botao-secundario:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.pesquisa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pesquisa label {
+  font-weight: 600;
+}
+
+.pesquisa input {
+  flex: 1;
+  min-width: 12em;
+  padding: 6px 10px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.pesquisa input:focus {
+  border-color: var(--cor-cafe);
+  outline: none;
+}
+
+.ajuda {
+  color: var(--cor-suave);
+  font-size: 0.9rem;
 }
