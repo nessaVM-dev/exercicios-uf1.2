@@ -19,7 +19,7 @@ const mensagem = document.querySelector("#mensagem");
 const listaReservas = document.querySelector("#lista-reservas");
 const semReservas = document.querySelector("#sem-reservas");
 
-formulario.addEventListener("submit", (evento) => {evento.preventDefault(); 
+formulario.addEventListener("submit", function(evento) {evento.preventDefault(); 
     console.log(`Nome: ${campoNome.value}`);
     }
 );
@@ -37,4 +37,146 @@ function validarTelefone(telefone) {
     }
     return "";
 }
+
+function validarEmail(emailInserido) {
+    const email = emailInserido.trim().toLowerCase();
+
+    if (email === "") {
+        return "";
+    }
+
+    const arroba = email.indexOf("@");
+
+    if (arroba < 1 || arroba === email.length - 1 || email.includes(" ")) {
+        return "Escreva um email valido. E.g.: examplo@exemplo.com"
+    }
+
+    return;
+
+}
+
+function hojeEmTexto() {
+    return new Date().toISOString().slice(0, 10);
+    
+}
+
+function validarData(data) {
+    if (data === "") {
+        return "";
+    }
+    if (data < hojeEmTexto()) {
+        return "A nao ser que tenhas uma maquina do tempo escolha uma data apartir do dia de hoje!";
+    }
+
+    return "";
+}
+
+function validarHora(hora) {
+    if (hora === "") {
+        return "Escolham a hora.";
+    }
+
+    return "";
+}
+
+function numeroDePessoasValido(numero) {
+    if (numero < 1 || numero > MAXIMO_PESSOAS) {
+        return `O numero de pessoas deve estar entre 1 e ${MAXIMO_PESSOAS}`;
+    }
+
+    return "";
+}
+
+function observacoesValidas(observacoes) {
+    if (observacoes.length > MAXIMO_OBSERVACOES) {
+        return `As observacoes excedem o limite de ${MAXIMO_OBSERVACOES} caracteres.`;
+    }
+
+    return "";
+}
+
+function validarAceite() {
+    if (!campoAceito.checked) {
+        return `Para enviar esta reserva deve aceitar os termos.`;
+    }
+
+    return "";
+}
+
+function erroDoCampo(campo) {
+    switch (campo.id) {
+        case "nome":
+            return validarNome(campo.value);
+        case "telefone":
+            return validarTelefone(campo.value);
+        case "data":
+            return validarData(campo.value);
+        case "hora":
+            return validarHora(campo.value);
+        case "pessoas":
+            return numeroDePessoasValido(campo.value);
+        case "email":
+            return validarEmail(campo.value);
+        case "observacoes":
+            return observacoesValidas(campo.value);
+        case "aceito":
+            return validarAceite(campo.value);
+        default:
+            return "";
+    }
+}
+
+function validarCampo(campo) {
+    const erro = erroDoCampo(campo);
+    const paragrafoErro = document.querySelector(`"erro-${campo.id}`);
+
+    paragrafoErro.textContent = erro;
+
+    if (erro === "") {
+        campo.removeAttribute("area-invalid");
+        return true;
+    }
+
+    campo.setAttribute("area-invalid", "true");
+    return false;
+}
+
+const camposValidados = [
+    campoNome,
+    campoTelefone,
+    campoData,
+    campoHora,
+    campoNumeroPessoas,
+    campoEmail,
+    campoObservacoes,
+    campoAceito
+];
+
+function validarFormulario() {
+    const primeiroErrado = null;
+
+    for (const campo of camposValidados) {
+        if (!validarCampo(campo)) {
+            primeiroErrado = campo;
+            break;
+        }
+    }
+
+    if (primeiroErrado) {
+        primeiroErrado.focus();
+        return false;
+    }
+
+    return true;
+}
+
+formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    if (!validarFormulario()) {
+        return;
+    }
+
+    console.log("Formulario enviado com sucesso!");
+});
 
