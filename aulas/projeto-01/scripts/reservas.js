@@ -19,10 +19,22 @@ const mensagem = document.querySelector("#mensagem");
 const listaReservas = document.querySelector("#lista-reservas");
 const semReservas = document.querySelector("#sem-reservas");
 
-formulario.addEventListener(
-    "submit",
-    (evento) => {
-        evento.preventDefault();
-        console.log(`Nome: ${campoNome.value}`);
+formulario.addEventListener("submit", (evento) => {evento.preventDefault(); 
+    console.log(`Nome: ${campoNome.value}`);
     }
 );
+
+function validarNome(nome) {
+    if (nome.trim().length < 3) {
+        return "Nome Invalido! Insira um nome e tente novamente.";
+    }
+    return "";
+}
+
+function validarTelefone(telefone) {
+    if (telefone.trim().length !== 7) {
+        return "Telefone Invalido! O número de telefone deve conter 7 digitos";
+    }
+    return "";
+}
+

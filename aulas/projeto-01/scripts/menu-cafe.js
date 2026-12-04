@@ -333,7 +333,7 @@ function limparTalao() {
 });
 
  document.addEventListener("keydown", (event) => {
-    if (event.target === "input") {
+    if (CAMPOS_DE_ESCREVER.includes(event.target.tagName)) {
         return;
     }
     switch (event.key) {
