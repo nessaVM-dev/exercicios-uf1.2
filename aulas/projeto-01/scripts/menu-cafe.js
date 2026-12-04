@@ -106,6 +106,17 @@ function mostrarTalao(pedido, desconto) {
 
 }
 
+const listaTalao = document.querySelector("#lista-talao");
+const textoTotal = document.querySelector("#total");
+const semPedido = document.querySelector("#sem-pedido");
+const aviso = document.querySelector("#aviso");
+const botaoLimpar = document.querySelector("#limpar");
+const pesquisa = document.querySelector("#pesquisa");
+
+const CAMPOS_DE_ESCREVER = ["INPUT", "TEXTAREA", "SELECT"];
+
+pesquisa.addEventListener("input", desenharMenu);
+
 const pedido = [];
 
 let codigo = prompt(textoMenu());
@@ -143,7 +154,11 @@ if (pedido.length === 0) {
 }
 
 function criarItemMenu(produto) {
+    const ajuda = document.querySelector("#ajuda");
     const itemMenu = document.createElement("li");
+
+    const TEXTO_AJUDA = ajuda.textContent.trim();
+
     itemMenu.className = "produto";
     
     const nome = document.createElement("span");
@@ -175,37 +190,60 @@ function criarItemMenu(produto) {
         pedir(produto.codigo, 1);
     });
 
+    itemMenu.addEventListener("mouseenter", () => {
+        itemMenu.classList.add("destaque");
+        if (produto.disponivel) {
+            ajuda.textContent = `Pressiona a tecla ${produto.codigo} para pedir o produto ${produto.nome}`;
+        } else {
+            ajuda.textContent = `O produto ${produto.nome} esta esgotado`;
+        }
+
+    });
+
+    itemMenu.addEventListener("mouseleave", () => {
+        itemMenu.classList.remove("destaque");
+        ajuda.textContent = TEXTO_AJUDA;
+
+    });
+
     itemMenu.append(botaoPedir);
 
     return itemMenu;
  }
 
- function desenharMenu() {
+function desenharMenu() {
     const listaMenu = document.querySelector("#lista-menu");
 
     listaMenu.innerHTML = "";
 
-    for (const item of menu) {
+    const textoPesquisa = pesquisa.value.trim().toLowerCase();
+
+    const menuFiltrado = menu.filter((item) => 
+        item.nome.toLowerCase().includes(textoPesquisa),
+    );
+
+    if (menuFiltrado.length === 0) {
+        mostrarAviso("Nunhum produto corresponde ao texto perquisado");
+        return;
+    }
+
+    for (const item of menuFiltrado) {
         listaMenu.appendChild(criarItemMenu(item));
     }
  }
 
   desenharMenu();
 
- const listaTalao = document.querySelector("#lista-talao");
- const textoTotal = document.querySelector("#total");
- const semPedido = document.querySelector("#sem-pedido");
- const aviso = document.querySelector("#aviso");
- const botaoLimpar = document.querySelector("#limpar");
+ 
 
  botaoLimpar.addEventListener("click", limparTalao);
 
- function mostrarAviso(mensagem) {
+function mostrarAviso(mensagem) {
     aviso.textContent = mensagem;
     aviso.hidden = mensagem === "";
  }
 
- function desenharTalao() {
+function desenharTalao() {
     listaTalao.innerHTML = "";
     semPedido.hidden = pedido.length > 0;
     botaoLimpar.disabled = pedido.length === 0;
@@ -247,7 +285,7 @@ function criarItemMenu(produto) {
             }
         });
 
- function pedir(codigo, quantidade) {
+function pedir(codigo, quantidade) {
     const produto = procurarProduto(menu, codigo);
 
     if (!produto) {
@@ -279,7 +317,7 @@ function criarItemMenu(produto) {
 
  }
 
- function limparTalao() {
+function limparTalao() {
     pedido.splice(0, pedido.length);
     mostrarAviso("");
     desenharTalao();
@@ -295,6 +333,9 @@ function criarItemMenu(produto) {
 });
 
  document.addEventListener("keydown", (event) => {
+    if (event.target === "input") {
+        return;
+    }
     switch (event.key) {
         case "1" || 1:
             pedir(1, 1);
@@ -317,7 +358,7 @@ function criarItemMenu(produto) {
     }
 });
 
- function criarBotaoTalao(simbolo, acao, codigo, descricao) {
+function criarBotaoTalao(simbolo, acao, codigo, descricao) {
     const botao = document.createElement("button");
     botao.type = "button";
     botao.textContent = simbolo;
@@ -330,7 +371,7 @@ function criarItemMenu(produto) {
 
  }
 
- function tirarUm(codigo) {
+function tirarUm(codigo) {
     const itemPedido = pedido.find(
         (pedido) => pedido.codigo === codigo);
 
@@ -346,6 +387,8 @@ function criarItemMenu(produto) {
     mostrarAviso("");
     desenharTalao();
  }
+
+
 
  pedir("2", 2);
  pedir("1", 3);

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Café Morabeza: estilos da aula 6 (já prontos; hoje só escrevemos JavaScript)
+   Café Morabeza: estilos da aula 7 (já prontos; hoje só escrevemos JavaScript)
    ========================================================================== */
 
 :root {
@@ -280,4 +280,126 @@ body {
 .ajuda {
   color: var(--cor-suave);
   font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Aula 7: o formulário das reservas
+   -------------------------------------------------------------------------- */
+
+.formulario {
+  display: grid;
+  gap: 4px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0 16px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 8px 10px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--cor-texto);
+  background-color: #ffffff;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--cor-cafe);
+  outline: 3px solid var(--cor-aviso);
+  outline-offset: 1px;
+}
+
+/* Um campo com aria-invalid="true" fica vermelho */
+.campo [aria-invalid="true"] {
+  border-color: var(--cor-fechado);
+  background-color: #fff1f2;
+}
+
+.erro {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--cor-fechado);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo .ajuda {
+  margin: 0 0 1.5em;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.opcao input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cor-cafe);
+}
+
+.opcao label {
+  font-weight: 400;
+}
+
+.sinal {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+}
+
+.formulario .botao {
+  justify-self: start;
+  padding: 10px 24px;
+  font-size: 1.05rem;
+}
+
+.mensagem {
+  margin: 16px 0 0;
+  font-weight: 600;
+  color: var(--cor-aberto);
+}
+
+.reservas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reservas li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.reserva-texto {
+  margin-right: auto;
+}
+
+.reserva-texto small {
+  display: block;
+  color: var(--cor-suave);
 }
