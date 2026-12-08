@@ -3,7 +3,7 @@ const PESSOAS_COM_SINAL = 5;
 const SINAL_POR_PESSOA = 12;
 const MAXIMO_OBSERVACOES = 150;
 
-const formulario = document.querySelector("#reserva-form");
+const formulario = document.querySelector("#reserva");
 const campoNome = document.querySelector("#nome");
 const campoTelefone = document.querySelector("#telefone");
 const campoData = document.querySelector("#data");
@@ -19,7 +19,7 @@ const mensagem = document.querySelector("#mensagem");
 const listaReservas = document.querySelector("#lista-reservas");
 const semReservas = document.querySelector("#sem-reservas");
 
-formulario.addEventListener("submit", function(evento) {evento.preventDefault(); 
+formulario.addEventListener("submit", (evento) => {evento.preventDefault(); 
     console.log(`Nome: ${campoNome.value}`);
     }
 );
@@ -80,7 +80,7 @@ function validarHora(hora) {
 }
 
 function numeroDePessoasValido(numero) {
-    if (numero < 1 || numero > MAXIMO_PESSOAS) {
+    if (numero < 1 || numero > MAXIMO_PESSOAS || Number.isNaN(numero)) {
         return `O numero de pessoas deve estar entre 1 e ${MAXIMO_PESSOAS}`;
     }
 
@@ -128,7 +128,7 @@ function erroDoCampo(campo) {
 
 function validarCampo(campo) {
     const erro = erroDoCampo(campo);
-    const paragrafoErro = document.querySelector(`"erro-${campo.id}`);
+    const paragrafoErro = document.querySelector(`erro-${campo.id}`);
 
     paragrafoErro.textContent = erro;
 
@@ -153,7 +153,7 @@ const camposValidados = [
 ];
 
 function validarFormulario() {
-    const primeiroErrado = null;
+    let primeiroErrado = null;
 
     for (const campo of camposValidados) {
         if (!validarCampo(campo)) {
@@ -179,4 +179,26 @@ formulario.addEventListener("submit", (evento) => {
 
     console.log("Formulario enviado com sucesso!");
 });
+
+function calcularSinal(numeroPessoas) {
+    if (numeroPessoas >= PESSOAS_COM_SINAL) {
+        const sinal = Number(numeroPessoas) * SINAL_POR_PESSOA;
+        return sinal;
+    }
+
+    return 0;
+
+}
+
+function atualizarSinal() {
+    if (validarCampo(campoNumeroPessoas.value) !== "") {
+        textoSinal.textContent("-");
+        return;
+    }
+
+    textoSinal.textContent = calcularSinal(campoNumeroPessoas.value);
+    return;
+}
+
+campoNumeroPessoas.addEventListener("input", atualizarSinal);
 
