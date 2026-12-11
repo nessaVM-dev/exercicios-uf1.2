@@ -3,6 +3,8 @@ const PESSOAS_COM_SINAL = 5;
 const SINAL_POR_PESSOA = 12;
 const MAXIMO_OBSERVACOES = 150;
 
+const reservas = [];
+
 const formulario = document.querySelector("#reserva");
 const campoNome = document.querySelector("#nome");
 const campoTelefone = document.querySelector("#telefone");
@@ -120,7 +122,7 @@ function erroDoCampo(campo) {
         case "observacoes":
             return observacoesValidas(campo.value);
         case "aceito":
-            return validarAceite(campo.value);
+            return validarAceite(campo.checked);
         default:
             return "";
     }
@@ -128,9 +130,10 @@ function erroDoCampo(campo) {
 
 function validarCampo(campo) {
     const erro = erroDoCampo(campo);
-    const paragrafoErro = document.querySelector(`erro-${campo.id}`);
+    const paragrafoErro = document.querySelector(`#erro-${campo.id}`);
 
     paragrafoErro.textContent = erro;
+    
 
     if (erro === "") {
         campo.removeAttribute("area-invalid");
@@ -177,6 +180,8 @@ formulario.addEventListener("submit", (evento) => {
         return;
     }
 
+    guardarReservas();
+
     console.log("Formulario enviado com sucesso!");
 });
 
@@ -192,7 +197,7 @@ function calcularSinal(numeroPessoas) {
 
 function atualizarSinal() {
     if (validarCampo(campoNumeroPessoas.value) !== "") {
-        textoSinal.textContent("-");
+        textoSinal.textContent = "-";
         return;
     }
 
@@ -201,4 +206,64 @@ function atualizarSinal() {
 }
 
 campoNumeroPessoas.addEventListener("input", atualizarSinal);
+
+function guardarReservas() {
+    const numPessoas = Number(campoNumeroPessoas.value);
+
+    const reserva = {
+        nome: campoNome.value.trim(),
+        telefone: campoTelefone.value.trim(),
+        data: campoData.value,
+        hora: campoHora.value,
+        numeroPessoas: numPessoas,
+        email: campoEmail.value.trim(),
+        observacoes: campoObservacoes.value.trim(),
+        sinal: calcularSinal(numPessoas)
+    }
+
+    reservas.push(reserva);
+    desenharReservas();
+    limparFormulario();
+}
+
+function limparFormulario() {
+    formulario.reset();
+    atualizarSinal();
+}
+
+function formatarData(data) {
+    return `${data.slice(8, 10)}/${data.slice(5, 7)}/${data.slice(0, 4)}`;
+
+}
+
+console.log(formatarData("2026-12-09"));
+
+function criarItemReserva(reserva) {
+    const item = document.createElement("li");
+
+    const palavraPessoa = reserva.numeroPessoas === 1 ? "Pessoas" : "Pessoas";
+    const texto = document.createElement("span");
+    texto.className = "reserva-texto";
+    texto.textContent = `${formatarData(reserva.data)} - ${reserva.hora} : ${reserva.nome} (${reserva.numeroPessoas} ${palavraPessoa})`;
+
+    if (reservas.observacoes !== "") {
+        const notas = document.createElement("small");
+        notas.textContent = reserva.observacoes;
+        item.appendChild(notas);
+    }
+
+    item.append(texto);
+    return item;
+}
+
+function desenharReservas() {
+    listaReservas.innerHTML = "";
+
+    for (const reserva of reservas) {
+        listaReservas.append(criarItemReserva(reserva));
+    }
+
+    semReservas.hidden = reservas.length > 0;
+}
+
 
